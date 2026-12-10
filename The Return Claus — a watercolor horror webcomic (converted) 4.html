@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Return Claus — a watercolor horror webcomic</title>
+<link rel="stylesheet" href="The%20Return%20Claus%20%E2%80%94%20a%20watercolor%20horror%20webcomic_files/fonts.css">
+<style>
+  :root {
+    --paper: #f6f2e9;
+    --ink: #26211c;
+    --faint: #6f675d;
+    --blood: #9e1b22;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  /* paper tooth */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    opacity: .05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+  .wrap { max-width: 900px; margin: 0 auto; padding: 56px 22px 90px; }
+
+  /* ---------- header ---------- */
+  header { text-align: center; margin-bottom: 52px; }
+  h1 {
+    font-family: 'Rock Salt', "Segoe Script", "Bradley Hand", cursive;
+    font-weight: 400;
+    font-size: clamp(30px, 6.2vw, 58px);
+    color: var(--ink);
+    line-height: 1.35;
+    filter: url(#scribble-a);
+    transform: rotate(-1.5deg);
+  }
+  .underline { width: min(340px, 74%); margin: 6px auto 0; display: block; }
+
+  /* ---------- panels ---------- */
+  .row { display: grid; gap: 44px; margin-bottom: 48px; }
+  .row.two { grid-template-columns: 1fr 1fr; }
+
+  figure.panel { position: relative; }
+
+  /* scribbled caption, written above the image */
+  figure.panel figcaption {
+    font-family: "Segoe Script", "Bradley Hand", "Snell Roundhand", "Comic Sans MS", cursive;
+    font-size: clamp(15px, 1.9vw, 21px);
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 12px;
+    max-width: 58ch;
+    display: inline-block;
+    text-align: left;
+  }
+  figure.panel figcaption.a { filter: url(#scribble-a); }
+  figure.panel figcaption.b { filter: url(#scribble-b); }
+  figure.panel figcaption.c { filter: url(#scribble-c); }
+  figure.panel figcaption.blood { color: var(--blood); }
+
+  figure.panel img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    mix-blend-mode: multiply;
+    filter: saturate(.95);
+    transition: filter .5s ease;
+  }
+  figure.panel:hover img { filter: saturate(1.08); }
+  .row.wide figure.panel img { aspect-ratio: 2 / 1; }
+
+  .end {
+    text-align: center;
+    margin-top: 70px;
+    font-family: "Segoe Script", "Bradley Hand", cursive;
+    font-size: 34px;
+    color: var(--blood);
+    filter: url(#scribble-c);
+    transform: rotate(-2deg);
+  }
+
+  /* prose narration — intro and plain text sections */
+  .prose, .end-word {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 15px;
+    color: var(--ink);
+    margin-bottom: 12px;
+    max-width: 58ch;
+    display: inline-block;
+    text-align: left;
+  }
+
+  @media (max-width: 720px) {
+    .row.two { grid-template-columns: 1fr; gap: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- scratchy-handwriting filters -->
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <filter id="scribble-a">
+      <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="3" seed="7" result="n"></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+    <filter id="scribble-b">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="21" result="n"></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5.5" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+    <filter id="scribble-c">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="4" seed="42" result="n"></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <div class="row wide">
+    <figure class="panel">
+      <p class="prose">The following story was found in 1921 and
+dated 26th December 1919, the author is unknown. The images are
+collected and curated works by an artist around the same period.  </p>
+      
+    </figure>
+  </div><header>
+    <h1>The Return Claus</h1>
+    <svg class="underline" viewBox="0 0 340 16" aria-hidden="true">
+      <path d="M6 9 C 70 3, 130 14, 190 8 S 300 13, 334 6" fill="none" stroke="#9e1b22" stroke-width="3" stroke-linecap="round" filter="url(#scribble-b)"></path>
+    </svg>
+  </header><div class="row wide">
+    <figure class="panel">
+      <figcaption class="a" style="transform: rotate(-1.4deg);">Past the war; I walked, with a hope of home once before.</figcaption>
+      <img src="The%20Return%20Claus%20%E2%80%94%20a%20watercolor%20horror%20webcomic_files/panel-1.jpg" alt="A tiny soldier crossing an almost-empty watercolor page">
+    </figure>
+  </div>
+
+  <!-- 2 + 3 -->
+  <div class="row two">
+    <figure class="panel">
+      <figcaption class="b" style="transform: rotate(1.6deg);">I stopped to bury friends, where I found them.</figcaption>
+      <img src="The%20Return%20Claus%20%E2%80%94%20a%20watercolor%20horror%20webcomic_files/panel-2.jpg" alt="A small figure kneeling at a cross in a bare field">
+    </figure>
+    <figure class="panel">
+      <figcaption class="c" style="transform: rotate(-2deg);">I stopped to help the sick, and feed them.</figcaption>
+      <img src="The%20Return%20Claus%20%E2%80%94%20a%20watercolor%20horror%20webcomic_files/panel-3.jpg" alt="The soldier feeding gaunt refugees">
+    </figure>
+  </div>
+
+  <div class="row wide">
+    <figure class="panel">
+      <figcaption class="b" style="transform: rotate(-1.6deg);">I stopped in hope that others had stopped, to help my Kin back home.</figcaption>
+      <img src="The%20Return%20Claus%20%E2%80%94%20a%20watercolor%20horror%20webcomic_files/panel-3.5.jpg" alt="The soldier in hope">
+    </figure>
+  </div>
+
+  <!-- 4 -->
+  <div class="row wide">
+    <figure class="panel">
+      <figcaption class="a" style="transform: rotate(1.2deg);">406 days passed, as I felt the grit push through my worn sole, all tread.</figcaption>
+      <img src="The%20Return%20Claus%20%E2%80%94%20a%20watercolor%20horror%20webcomic_files/panel-4.jpg" alt="A worn boot sole and endless footprints on bare paper">
+    </figure>
+  </div>
+
+  <!-- 5 -->
+  <div class="row wide">
+    <figure class="panel">
+      <figcaption class="b" style="transform: rotate(-1.4deg);">To the day I arrived home; snow falling, festive cheer restoring.</figcaption>
+      <img src="The%20Return%20Claus%20%E2%80%94%20a%20watercolor%20horror%20webcomic_files/panel-5.jpg" alt="A cottage at night under heavy indigo washes">
+    </figure>
+  </div>
+
+  <!-- 6 -->
+  <div class="row wide">
+    <figure class="panel" style="margin-bottom: 80px;">
+      <figcaption class="c" style="transform: rotate(2.2deg);">The memories of my Kids not forgot, but I…</figcaption>
+      <img src="The%20Return%20Claus%20%E2%80%94%20a%20watercolor%20horror%20webcomic_files/panel-6.jpg" alt="The soldier frozen at the door as the paint runs">
+    </figure>
+  </div>
+
+  <div class="row wide">
+    <figure class="panel">
+      <figcaption class="c" style="transform: rotate(1.8deg); font-size: clamp(16px, 2vw, 22px); line-height: 1.8;">I<br>now<br>Stopped…</figcaption>
+      <p style="height: 100px;"></p>
+    </figure>
+  </div>
+
+  <!-- 7 -->
+  <div class="row wide">
+    <figure class="panel">
+      <figcaption class="c blood" style="transform: rotate(-2.4deg);">To see a beast now clawing, chewing at their eyes, haunting,</figcaption>
+      <img src="The%20Return%20Claus%20%E2%80%94%20a%20watercolor%20horror%20webcomic_files/panel-7.jpg" alt="Explosive black and crimson splatter where the beast should be">
+    </figure>
+  </div>
+
+  <!-- 8 -->
+  <div class="row">
+    <figure class="panel">
+      <figcaption class="c blood" style="transform: rotate(1.8deg);">That Santa Claus a-mauling, my dear wife and our wee boys.</figcaption>
+      <img src="The%20Return%20Claus%20%E2%80%94%20a%20watercolor%20horror%20webcomic_files/panel-8.jpg" alt="Extreme close-up of a deranged blood-covered Santa face, grinning">
+    </figure>
+  </div>
+
+  <div class="row">
+    <figure class="panel" style="text-align: center;">
+      <figcaption class="c">end</figcaption>
+      
+    </figure>
+  </div>
+
+  <div class="row">
+    <figure class="panel">
+      <p class="prose" style="text-align: center;">Merry Christmas and cover your eyes before he chews them out. Cash.</p>
+      
+    </figure>
+  </div>
+
+</div>
+
+
+</body></html>
